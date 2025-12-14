@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login – Library</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F4ECE4;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+.bg-shape {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #E4D2C1;
+  filter: blur(60px);
+  animation: float 6s infinite ease-in-out;
+}
+.bg1 { top: -40px; left: -40px; }
+.bg2 { bottom: -40px; right: -40px; animation-delay: 3s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(25px); }
+  100% { transform: translateY(0px); }
+}
+
+.card {
+  width: 380px;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px #00000015;
+  text-align: center;
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(45px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card h2 {
+  margin-bottom: 5px;
+  font-size: 28px;
+  color: #4c3a2e;
+  font-weight: 600;
+}
+
+.card p {
+  margin: 0 0 30px;
+  color: #6f5c4e;
+  font-size: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1.5px solid #d7c7b7;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #b39f88;
+  box-shadow: 0 0 8px #b39f8835;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #C1A78F;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ac9077;
+  transform: translateY(-2px);
+}
+
+#error {
+  margin-top: 15px;
+  color: #b34b4b;
+  font-size: 14px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-shape bg1"></div>
+<div class="bg-shape bg2"></div>
+
+<div class="card">
+  <h2>Admin Login</h2>
+  <p>Access your admin dashboard</p>
+
+  <input type="text" id="username" placeholder="Enter username">
+  <input type="password" id="password" placeholder="Enter password">
+
+  <button onclick="loginAdmin()">Login</button>
+
+  <div id="error">Invalid username or password</div>
+</div>
+
+
+<!-- ⭐⭐⭐ THIS IS THE SCRIPT YOU WERE ASKING FOR — HERE BELOW ⭐⭐⭐ -->
+<script>
+async function loginAdmin() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  const res = await fetch("/api/auth/admin-login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password })
+  });
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (e) {
+    document.getElementById("error").innerText = "Server returned invalid response";
+    document.getElementById("error").style.display = "block";
+    return;
+  }
+
+  if (!data.ok) {
+    document.getElementById("error").innerText = data.error || "Invalid login";
+    document.getElementById("error").style.display = "block";
+  } else {
+    window.location.href = "/admin-dashboard.html";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "b0b04aaf-5d4e-4c11-bd49-30c5a4b5b1d8",
+    "bookId": "58021fab-d8c2-48dc-873c-24a1ac0a2500",
+    "memberId": "42e793fe-c634-4acd-aea7-121036a33bd6",
+    "borrowedAt": "2025-10-30T16:46:53.401711",
+    "dueAt": "2025-11-13T16:46:53.401711",
+    "returnedAt": "2025-11-08T16:46:53.401711"
+  },
+  {
+    "id": "392ac508-0b0e-4acb-94e6-9edf78989600",
+    "bookId": "58021fab-d8c2-48dc-873c-24a1ac0a2500",
+    "memberId": "42e793fe-c634-4acd-aea7-121036a33bd6",
+    "borrowedAt": "2025-11-13T16:46:53.401783",
+    "dueAt": "2025-11-27T16:46:53.401783",
+    "returnedAt": null
+  },
+  {
+    "id": "c6e2ee36-2580-4485-9dac-7968222b6377",
+    "bookId": "58021fab-d8c2-48dc-873c-24a1ac0a2500",
+    "memberId": "fe87e119-d2fc-4a8d-abb5-4b79ac4ae238",
+    "borrowedAt": "2025-11-08T16:46:53.401823",
+    "dueAt": "2025-11-22T16:46:53.401823",
+    "returnedAt": "2025-11-16T16:46:53.401823"
+  },
+  {
+    "id": "ba1861a7-8dc3-4d62-b8ea-bfd0e80f904c",
+    "bookId": "58021fab-d8c2-48dc-873c-24a1ac0a2500",
+    "memberId": "fe87e119-d2fc-4a8d-abb5-4b79ac4ae238",
+    "borrowedAt": "2025-11-02T16:46:53.401855",
+    "dueAt": "2025-11-16T16:46:53.401855",
+    "returnedAt": null
+  },
+  {
+    "id": "58ff56de-15a5-49df-965b-0d559cb38447",
+    "bookId": "58021fab-d8c2-48dc-873c-24a1ac0a2500",
+    "memberId": "fe87e119-d2fc-4a8d-abb5-4b79ac4ae238",
+    "borrowedAt": "2025-11-06T16:46:53.401873",
+    "dueAt": "2025-11-20T16:46:53.401873",
+    "returnedAt": "2025-11-26T16:46:53.401873"
+  },
+  {
+    "id": "f2b13370-f1df-403e-9fda-357e8db6c370",
+    "bookId": "58021fab-d8c2-48dc-873c-24a1ac0a2500",
+    "memberId": "abb25ac5-4f56-4228-855a-1452dcaeae7a",
+    "borrowedAt": "2025-10-31T16:46:53.401912",
+    "dueAt": "2025-11-14T16:46:53.401912",
+    "returnedAt": null
+  },
+  {
+    "id": "388070b5-ca6a-4481-a575-e96bb6e44145",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "abb25ac5-4f56-4228-855a-1452dcaeae7a",
+    "borrowedAt": "2025-11-09T16:46:53.401943",
+    "dueAt": "2025-11-23T16:46:53.401943",
+    "returnedAt": null
+  },
+  {
+    "id": "0eeb9681-d509-4bf4-a315-f92cb57b627e",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "a603e0cd-3506-4566-b3e8-ff3faccc41bc",
+    "borrowedAt": "2025-11-14T16:46:53.401973",
+    "dueAt": "2025-11-28T16:46:53.401973",
+    "returnedAt": null
+  },
+  {
+    "id": "ecda264e-5d0a-4cf9-97f4-2354e8c9c493",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "a603e0cd-3506-4566-b3e8-ff3faccc41bc",
+    "borrowedAt": "2025-11-04T16:46:53.402001",
+    "dueAt": "2025-11-18T16:46:53.402001",
+    "returnedAt": "2025-11-11T16:46:53.402001"
+  },
+  {
+    "id": "9ad8a46c-8571-45f8-8f9f-d2d7e1119d00",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "a603e0cd-3506-4566-b3e8-ff3faccc41bc",
+    "borrowedAt": "2025-11-08T16:46:53.402039",
+    "dueAt": "2025-11-22T16:46:53.402039",
+    "returnedAt": "2025-11-21T16:46:53.402039"
+  },
+  {
+    "id": "8e25557b-47f9-44b6-9a29-6aa26acad565",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "6bf5d7c4-46bf-48a2-829b-a7323b6c9a15",
+    "borrowedAt": "2025-11-09T16:46:53.402080",
+    "dueAt": "2025-11-23T16:46:53.402080",
+    "returnedAt": "2025-11-16T16:46:53.402080"
+  },
+  {
+    "id": "5ebe5542-0ec0-4def-9d8c-927857109076",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "6bf5d7c4-46bf-48a2-829b-a7323b6c9a15",
+    "borrowedAt": "2025-10-23T16:46:53.402115",
+    "dueAt": "2025-11-06T16:46:53.402115",
+    "returnedAt": null
+  },
+  {
+    "id": "19dbf157-7be9-40c4-9a70-71dda3d81e49",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "6bf5d7c4-46bf-48a2-829b-a7323b6c9a15",
+    "borrowedAt": "2025-10-22T16:46:53.402133",
+    "dueAt": "2025-11-05T16:46:53.402133",
+    "returnedAt": null
+  },
+  {
+    "id": "6e14c3d8-3b53-4fb8-a01b-b721d2a23a89",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "316520a2-be27-440a-947f-e9d51c1ea92a",
+    "borrowedAt": "2025-11-17T16:46:53.402151",
+    "dueAt": "2025-12-01T16:46:53.402151",
+    "returnedAt": "2025-12-04T16:46:53.402151"
+  },
+  {
+    "id": "60fb2713-66c7-4edd-88a3-a854a12a2a11",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "316520a2-be27-440a-947f-e9d51c1ea92a",
+    "borrowedAt": "2025-10-29T16:46:53.402189",
+    "dueAt": "2025-11-12T16:46:53.402189",
+    "returnedAt": null
+  },
+  {
+    "id": "eda2570d-8d2e-41b2-bcf2-841d26a28eb9",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "memberId": "316520a2-be27-440a-947f-e9d51c1ea92a",
+    "borrowedAt": "2025-10-28T16:46:53.402206",
+    "dueAt": "2025-11-11T16:46:53.402206",
+    "returnedAt": null
+  },
+  {
+    "id": "c29daea2-a872-48b5-90c0-ef6fd3d7bc44",
+    "bookId": "76ea18eb-fce4-426a-9421-3fae5652b319",
+    "memberId": "54ae69a8-e0b4-4d84-9ee6-9dec137b7aaf",
+    "borrowedAt": "2025-11-17T16:46:53.402225",
+    "dueAt": "2025-12-01T16:46:53.402225",
+    "returnedAt": null
+  },
+  {
+    "id": "6a430825-d17a-4202-bd90-50b9346db93b",
+    "bookId": "a930e5fd-45c6-4366-8006-2b90001c28b3",
+    "memberId": "54ae69a8-e0b4-4d84-9ee6-9dec137b7aaf",
+    "borrowedAt": "2025-11-17T16:46:53.402257",
+    "dueAt": "2025-12-01T16:46:53.402257",
+    "returnedAt": "2025-11-30T16:46:53.402257"
+  },
+  {
+    "id": "5bf8046d-6554-4f9c-9f01-7baa34ea718a",
+    "bookId": "a930e5fd-45c6-4366-8006-2b90001c28b3",
+    "memberId": "5178cebf-3b53-472f-90da-e4e9b0934735",
+    "borrowedAt": "2025-10-25T16:46:53.402303",
+    "dueAt": "2025-11-08T16:46:53.402303",
+    "returnedAt": null
+  },
+  {
+    "id": "e7ba7529-7ae8-4159-b498-6a19a862afe4",
+    "bookId": "a930e5fd-45c6-4366-8006-2b90001c28b3",
+    "memberId": "f57e4bae-eebb-4ecd-842c-2ce431a8d602",
+    "borrowedAt": "2025-10-25T16:46:53.402329",
+    "dueAt": "2025-11-08T16:46:53.402329",
+    "returnedAt": null
+  },
+  {
+    "id": "1e88a9f1-70d6-4930-8d45-830edb6a7fb1",
+    "bookId": "a930e5fd-45c6-4366-8006-2b90001c28b3",
+    "memberId": "348ca906-f9cc-4704-8e96-bed34993a49f",
+    "borrowedAt": "2025-10-22T16:46:53.402349",
+    "dueAt": "2025-11-05T16:46:53.402349",
+    "returnedAt": "2025-10-26T16:46:53.402349"
+  },
+  {
+    "id": "2a895568-064b-4ecb-a6b6-dbc5eab77476",
+    "bookId": "a930e5fd-45c6-4366-8006-2b90001c28b3",
+    "memberId": "348ca906-f9cc-4704-8e96-bed34993a49f",
+    "borrowedAt": "2025-11-03T16:46:53.402385",
+    "dueAt": "2025-11-17T16:46:53.402385",
+    "returnedAt": null
+  },
+  {
+    "id": "41447df9-e8b8-4e54-affc-53a75b5610f7",
+    "bookId": "a930e5fd-45c6-4366-8006-2b90001c28b3",
+    "memberId": "348ca906-f9cc-4704-8e96-bed34993a49f",
+    "borrowedAt": "2025-11-02T16:46:53.402402",
+    "dueAt": "2025-11-16T16:46:53.402402",
+    "returnedAt": null
+  },
+  {
+    "id": "74168816-5121-4fe6-a6a0-107f3c8d5a41",
+    "bookId": "a930e5fd-45c6-4366-8006-2b90001c28b3",
+    "memberId": "e4f002ac-06e2-41dd-861e-7e176fe9e813",
+    "borrowedAt": "2025-11-17T16:46:53.402420",
+    "dueAt": "2025-12-01T16:46:53.402420",
+    "returnedAt": null
+  },
+  {
+    "id": "6f827677-b683-458d-9d3c-d49d7e46386a",
+    "bookId": "80e608fa-6265-404e-8bd2-271a19765655",
+    "memberId": "e4f002ac-06e2-41dd-861e-7e176fe9e813",
+    "borrowedAt": "2025-11-17T16:46:53.402437",
+    "dueAt": "2025-12-01T16:46:53.402437",
+    "returnedAt": null
+  },
+  {
+    "id": "f271359a-67ea-48c3-bc77-f5ba1af39a0f",
+    "bookId": "80e608fa-6265-404e-8bd2-271a19765655",
+    "memberId": "e4f002ac-06e2-41dd-861e-7e176fe9e813",
+    "borrowedAt": "2025-10-29T16:46:53.402456",
+    "dueAt": "2025-11-12T16:46:53.402456",
+    "returnedAt": null
+  },
+  {
+    "id": "8154e5b7-3f8d-4837-8f50-62a51eb963d6",
+    "bookId": "80e608fa-6265-404e-8bd2-271a19765655",
+    "memberId": "7f997a0d-3610-48e4-b67f-013dacb53830",
+    "borrowedAt": "2025-11-18T16:46:53.402479",
+    "dueAt": "2025-12-02T16:46:53.402479",
+    "returnedAt": null
+  },
+  {
+    "id": "fc370234-010e-4cf1-8f12-06898edb30d2",
+    "bookId": "80e608fa-6265-404e-8bd2-271a19765655",
+    "memberId": "5045a9fb-fb0a-4fd3-af14-972c0b9ed89a",
+    "borrowedAt": "2025-11-12T16:46:53.402514",
+    "dueAt": "2025-11-26T16:46:53.402514",
+    "returnedAt": "2025-11-17T16:46:53.402514"
+  },
+  {
+    "id": "06b432e5-28b6-43c2-8e37-392238e40adc",
+    "bookId": "80e608fa-6265-404e-8bd2-271a19765655",
+    "memberId": "5045a9fb-fb0a-4fd3-af14-972c0b9ed89a",
+    "borrowedAt": "2025-10-25T16:46:53.402547",
+    "dueAt": "2025-11-08T16:46:53.402547",
+    "returnedAt": null
+  },
+  {
+    "id": "db1a546f-51b8-41a2-aba6-207b25bbcf5b",
+    "bookId": "80e608fa-6265-404e-8bd2-271a19765655",
+    "memberId": "d3feee60-1443-4cf7-86dd-a51ae52a1dbe",
+    "borrowedAt": "2025-11-09T16:46:53.402566",
+    "dueAt": "2025-11-23T16:46:53.402566",
+    "returnedAt": null
+  },
+  {
+    "id": "464aa35f-7b1a-4af8-a4d2-7ed273d42b49",
+    "bookId": "80e608fa-6265-404e-8bd2-271a19765655",
+    "memberId": "d3feee60-1443-4cf7-86dd-a51ae52a1dbe",
+    "borrowedAt": "2025-11-08T16:46:53.402585",
+    "dueAt": "2025-11-22T16:46:53.402585",
+    "returnedAt": null
+  },
+  {
+    "id": "c6679bd5-02a6-4931-9650-191d0911aa0b",
+    "bookId": "6eed5dab-afc9-4b1a-9978-5e249e80c065",
+    "memberId": "a886738d-cb7a-4c75-9757-0a26298a7562",
+    "borrowedAt": "2025-10-23T16:46:53.402604",
+    "dueAt": "2025-11-06T16:46:53.402604",
+    "returnedAt": null
+  },
+  {
+    "id": "7541065d-2542-43b6-b5e2-fc6da2a84e9b",
+    "bookId": "6eed5dab-afc9-4b1a-9978-5e249e80c065",
+    "memberId": "a886738d-cb7a-4c75-9757-0a26298a7562",
+    "borrowedAt": "2025-11-11T16:46:53.402737",
+    "dueAt": "2025-11-25T16:46:53.402737",
+    "returnedAt": null
+  },
+  {
+    "id": "7abf1bee-df6e-4579-8527-d3f863b4fb58",
+    "bookId": "c587f200-6b84-43f5-877e-13f3fc59f744",
+    "memberId": "a886738d-cb7a-4c75-9757-0a26298a7562",
+    "borrowedAt": "2025-10-26T16:46:53.402771",
+    "dueAt": "2025-11-09T16:46:53.402771",
+    "returnedAt": null
+  },
+  {
+    "id": "c0d70767-4bee-4e3a-a445-7f5743e7f9d8",
+    "bookId": "c587f200-6b84-43f5-877e-13f3fc59f744",
+    "memberId": "bd3c676c-bec5-465c-98f8-f4f6321dcbbd",
+    "borrowedAt": "2025-11-01T16:46:53.402796",
+    "dueAt": "2025-11-15T16:46:53.402796",
+    "returnedAt": null
+  },
+  {
+    "id": "e7db445c-1f69-46f8-99f9-15e796849d45",
+    "bookId": "c587f200-6b84-43f5-877e-13f3fc59f744",
+    "memberId": "04841868-9af2-4cd9-9ed8-3c0bca15013a",
+    "borrowedAt": "2025-10-25T16:46:53.402827",
+    "dueAt": "2025-11-08T16:46:53.402827",
+    "returnedAt": "2025-11-14T16:46:53.402827"
+  },
+  {
+    "id": "f79a244d-10cd-4f61-ac12-16b7df0840a7",
+    "bookId": "c587f200-6b84-43f5-877e-13f3fc59f744",
+    "memberId": "bee2a5d4-37cd-4fd8-916d-0a0d86563066",
+    "borrowedAt": "2025-11-15T16:46:53.402866",
+    "dueAt": "2025-11-29T16:46:53.402866",
+    "returnedAt": null
+  },
+  {
+    "id": "4e250183-c2f5-4f6a-92d5-25a7b7cb2341",
+    "bookId": "296ca479-09ad-460e-b856-00f260f203a7",
+    "memberId": "bee2a5d4-37cd-4fd8-916d-0a0d86563066",
+    "borrowedAt": "2025-11-15T16:46:53.402899",
+    "dueAt": "2025-11-29T16:46:53.402899",
+    "returnedAt": "2025-11-30T16:46:53.402899"
+  },
+  {
+    "id": "dc53baba-631b-4a70-9696-7a659fccc760",
+    "bookId": "296ca479-09ad-460e-b856-00f260f203a7",
+    "memberId": "bee2a5d4-37cd-4fd8-916d-0a0d86563066",
+    "borrowedAt": "2025-11-16T16:46:53.402935",
+    "dueAt": "2025-11-30T16:46:53.402935",
+    "returnedAt": "2025-11-21T16:46:53.402935"
+  },
+  {
+    "id": "ba128566-fb3b-4a31-825d-87657b2d77b2",
+    "bookId": "296ca479-09ad-460e-b856-00f260f203a7",
+    "memberId": "9d77d4a7-edc0-463b-beb7-e2ec295bc258",
+    "borrowedAt": "2025-10-24T16:46:53.402972",
+    "dueAt": "2025-11-07T16:46:53.402972",
+    "returnedAt": null
+  },
+  {
+    "id": "9b4cc173-647b-4f45-beeb-59512562c44c",
+    "bookId": "6bc29bb8-f68c-45fe-8695-f31b7af4db73",
+    "memberId": "33875c6e-2ba7-4eb9-9e96-bb5e68de5b18",
+    "borrowedAt": "2025-11-16T16:46:53.403004",
+    "dueAt": "2025-11-30T16:46:53.403004",
+    "returnedAt": null
+  },
+  {
+    "id": "a84e05a5-3d2c-42bb-9288-205572f32b38",
+    "bookId": "984f92af-d78c-4895-8e64-d757a91534cf",
+    "memberId": "d48e9785-7d44-4c41-a4d3-c1d087639742",
+    "borrowedAt": "2025-11-12T16:46:53.403034",
+    "dueAt": "2025-11-26T16:46:53.403034",
+    "returnedAt": null
+  },
+  {
+    "id": "95acabac-9c46-4899-b271-eb234c7d4ebb",
+    "bookId": "984f92af-d78c-4895-8e64-d757a91534cf",
+    "memberId": "96a097f8-972b-480c-8db1-dcc54b280d7d",
+    "borrowedAt": "2025-10-21T16:46:53.403064",
+    "dueAt": "2025-11-04T16:46:53.403064",
+    "returnedAt": "2025-11-01T16:46:53.403064"
+  },
+  {
+    "id": "5af34f70-321f-42d8-8e64-2de6c9775978",
+    "bookId": "984f92af-d78c-4895-8e64-d757a91534cf",
+    "memberId": "206a6f74-fbd5-4102-87d5-2123bbbe65f9",
+    "borrowedAt": "2025-10-23T16:46:53.403230",
+    "dueAt": "2025-11-06T16:46:53.403230",
+    "returnedAt": "2025-11-05T16:46:53.403230"
+  },
+  {
+    "id": "d7caf914-771b-499f-92c4-c2b462ea6d64",
+    "bookId": "984f92af-d78c-4895-8e64-d757a91534cf",
+    "memberId": "206a6f74-fbd5-4102-87d5-2123bbbe65f9",
+    "borrowedAt": "2025-11-14T16:46:53.403294",
+    "dueAt": "2025-11-28T16:46:53.403294",
+    "returnedAt": null
+  },
+  {
+    "id": "b5e1811c-c4b6-4de1-8e0c-6b3b729ced73",
+    "bookId": "984f92af-d78c-4895-8e64-d757a91534cf",
+    "memberId": "206a6f74-fbd5-4102-87d5-2123bbbe65f9",
+    "borrowedAt": "2025-10-26T16:46:53.403336",
+    "dueAt": "2025-11-09T16:46:53.403336",
+    "returnedAt": null
+  },
+  {
+    "id": "05f77f13-de08-4244-9db5-78890bac0377",
+    "bookId": "804b75e1-11f7-45b7-bf93-96255b44d5fd",
+    "memberId": "62a62644-0499-44b7-8f96-9d632877d5a7",
+    "borrowedAt": "2025-11-18T16:46:53.403388",
+    "dueAt": "2025-12-02T16:46:53.403388",
+    "returnedAt": "2025-11-23T16:46:53.403388"
+  },
+  {
+    "id": "c72fd670-6a49-422d-873a-37aa02bb71fa",
+    "bookId": "804b75e1-11f7-45b7-bf93-96255b44d5fd",
+    "memberId": "62a62644-0499-44b7-8f96-9d632877d5a7",
+    "borrowedAt": "2025-11-17T16:46:53.403427",
+    "dueAt": "2025-12-01T16:46:53.403427",
+    "returnedAt": null
+  },
+  {
+    "id": "46a6ca32-5c1a-4c74-a214-98d59b910bd2",
+    "bookId": "804b75e1-11f7-45b7-bf93-96255b44d5fd",
+    "memberId": "62a62644-0499-44b7-8f96-9d632877d5a7",
+    "borrowedAt": "2025-10-30T16:46:53.403462",
+    "dueAt": "2025-11-13T16:46:53.403462",
+    "returnedAt": "2025-11-01T16:46:53.403462"
+  },
+  {
+    "id": "19cf1b94-ba72-472a-82a8-3c36842e5ecb",
+    "bookId": "804b75e1-11f7-45b7-bf93-96255b44d5fd",
+    "memberId": "dfc2da7d-0040-424f-a439-e617f2fa4622",
+    "borrowedAt": "2025-11-14T16:46:53.403505",
+    "dueAt": "2025-11-28T16:46:53.403505",
+    "returnedAt": null
+  },
+  {
+    "id": "29cb8d9f-1051-40e2-a0f2-ddd976da33ba",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "dfc2da7d-0040-424f-a439-e617f2fa4622",
+    "borrowedAt": "2025-10-29T16:46:53.403556",
+    "dueAt": "2025-11-12T16:46:53.403556",
+    "returnedAt": "2025-11-01T16:46:53.403556"
+  },
+  {
+    "id": "f848c0bf-bc0e-431d-840e-40d3c8e78823",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "dfc2da7d-0040-424f-a439-e617f2fa4622",
+    "borrowedAt": "2025-10-30T16:46:53.403588",
+    "dueAt": "2025-11-13T16:46:53.403588",
+    "returnedAt": "2025-11-12T16:46:53.403588"
+  },
+  {
+    "id": "576be0a5-6c2c-48f1-8c23-2d080dff002e",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "9c2383e3-a204-478c-b2ea-dca81bf7266e",
+    "borrowedAt": "2025-10-21T16:46:53.403613",
+    "dueAt": "2025-11-04T16:46:53.403613",
+    "returnedAt": "2025-11-06T16:46:53.403613"
+  },
+  {
+    "id": "e1cddb47-8d12-4594-a6cd-e34591b78b73",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "a6c1e538-876b-45ca-aabb-c619022f34da",
+    "borrowedAt": "2025-11-17T16:46:53.403630",
+    "dueAt": "2025-12-01T16:46:53.403630",
+    "returnedAt": null
+  },
+  {
+    "id": "6344e4ba-5166-470a-bc06-9781a0085482",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "a6c1e538-876b-45ca-aabb-c619022f34da",
+    "borrowedAt": "2025-11-09T16:46:53.403645",
+    "dueAt": "2025-11-23T16:46:53.403645",
+    "returnedAt": "2025-11-29T16:46:53.403645"
+  },
+  {
+    "id": "98bf5249-d8e5-49ca-ad26-1ffacf72f319",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "b0728418-517e-4ea7-bcd2-29ea1178fdee",
+    "borrowedAt": "2025-11-07T16:46:53.403662",
+    "dueAt": "2025-11-21T16:46:53.403662",
+    "returnedAt": null
+  },
+  {
+    "id": "4704ecfe-8d3e-42c3-8b85-b10004e9f2a3",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "1986a71b-e0a4-4838-8067-8beb0b198864",
+    "borrowedAt": "2025-11-15T16:46:53.403677",
+    "dueAt": "2025-11-29T16:46:53.403677",
+    "returnedAt": null
+  },
+  {
+    "id": "c61936c6-d577-434e-96fd-35db795f179b",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "1986a71b-e0a4-4838-8067-8beb0b198864",
+    "borrowedAt": "2025-10-29T16:46:53.403690",
+    "dueAt": "2025-11-12T16:46:53.403690",
+    "returnedAt": "2025-11-01T16:46:53.403690"
+  },
+  {
+    "id": "6fbd2fcf-fd54-49bc-aae1-a58ea1422660",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "07393b4f-7066-46a7-82fa-2945ae3edfcd",
+    "borrowedAt": "2025-10-25T16:46:53.403708",
+    "dueAt": "2025-11-08T16:46:53.403708",
+    "returnedAt": "2025-10-29T16:46:53.403708"
+  },
+  {
+    "id": "5a836eb1-98f3-461d-b3ea-5a7e0f98babd",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "07393b4f-7066-46a7-82fa-2945ae3edfcd",
+    "borrowedAt": "2025-11-13T16:46:53.403726",
+    "dueAt": "2025-11-27T16:46:53.403726",
+    "returnedAt": "2025-11-21T16:46:53.403726"
+  },
+  {
+    "id": "6774225c-bbfb-413c-8881-57d4c8e52688",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "07393b4f-7066-46a7-82fa-2945ae3edfcd",
+    "borrowedAt": "2025-11-01T16:46:53.403742",
+    "dueAt": "2025-11-15T16:46:53.403742",
+    "returnedAt": null
+  },
+  {
+    "id": "9536021b-1f5d-4b1c-baec-e808fc7eac56",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "643c2b55-bc8a-49c8-98ca-3d3418a8be53",
+    "borrowedAt": "2025-10-29T16:46:53.403756",
+    "dueAt": "2025-11-12T16:46:53.403756",
+    "returnedAt": "2025-11-18T16:46:53.403756"
+  },
+  {
+    "id": "563abbb0-c403-4ea2-b225-a031738d8cf0",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "643c2b55-bc8a-49c8-98ca-3d3418a8be53",
+    "borrowedAt": "2025-11-17T16:46:53.403771",
+    "dueAt": "2025-12-01T16:46:53.403771",
+    "returnedAt": "2025-11-18T16:46:53.403771"
+  },
+  {
+    "id": "2e88fede-ec55-4463-a35c-c08c0c3603d1",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "643c2b55-bc8a-49c8-98ca-3d3418a8be53",
+    "borrowedAt": "2025-10-28T16:46:53.403787",
+    "dueAt": "2025-11-11T16:46:53.403787",
+    "returnedAt": "2025-11-07T16:46:53.403787"
+  },
+  {
+    "id": "464836b6-da76-4e61-9337-955aa09d9dfd",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "a6e4eeed-2f6e-4c04-96da-b3309bbbe20b",
+    "borrowedAt": "2025-11-04T16:46:53.403804",
+    "dueAt": "2025-11-18T16:46:53.403804",
+    "returnedAt": "2025-11-20T16:46:53.403804"
+  },
+  {
+    "id": "d518ff44-d83e-44ae-b367-7ff449dfddef",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "a6e4eeed-2f6e-4c04-96da-b3309bbbe20b",
+    "borrowedAt": "2025-11-18T16:46:53.403819",
+    "dueAt": "2025-12-02T16:46:53.403819",
+    "returnedAt": "2025-11-28T16:46:53.403819"
+  },
+  {
+    "id": "80f4fcac-3fd7-4e4f-9701-8f35cd0e8a88",
+    "bookId": "35e8b9f4-e399-4a37-bea9-125d755f577f",
+    "memberId": "a6e4eeed-2f6e-4c04-96da-b3309bbbe20b",
+    "borrowedAt": "2025-10-23T16:46:53.403957",
+    "dueAt": "2025-11-06T16:46:53.403957",
+    "returnedAt": null
+  },
+  {
+    "id": "bff3d6f8-37e5-4fcd-b7ea-d033c0120906",
+    "bookId": "bb2b8156-1614-41a2-b7cd-3e8dd68b524b",
+    "memberId": "0c0fc66d-1dd8-4d99-a587-93d57b553006",
+    "borrowedAt": "2025-11-09T16:46:53.404021",
+    "dueAt": "2025-11-23T16:46:53.404021",
+    "returnedAt": "2025-11-15T16:46:53.404021"
+  },
+  {
+    "id": "58b9b6b0-bf34-49c3-9734-0d5fcb62a561",
+    "bookId": "bb2b8156-1614-41a2-b7cd-3e8dd68b524b",
+    "memberId": "f17ec7fd-551a-4f20-b6bf-a78e6ac1e569",
+    "borrowedAt": "2025-10-21T16:46:53.404067",
+    "dueAt": "2025-11-04T16:46:53.404067",
+    "returnedAt": null
+  },
+  {
+    "id": "1d8ef4f0-07e1-45c3-8983-23b493bdbf25",
+    "bookId": "bb2b8156-1614-41a2-b7cd-3e8dd68b524b",
+    "memberId": "f17ec7fd-551a-4f20-b6bf-a78e6ac1e569",
+    "borrowedAt": "2025-11-15T16:46:53.404102",
+    "dueAt": "2025-11-29T16:46:53.404102",
+    "returnedAt": null
+  },
+  {
+    "id": "a62ff56b-bf50-48f4-8c07-742cb1e29ae4",
+    "bookId": "bb2b8156-1614-41a2-b7cd-3e8dd68b524b",
+    "memberId": "f17ec7fd-551a-4f20-b6bf-a78e6ac1e569",
+    "borrowedAt": "2025-10-23T16:46:53.404137",
+    "dueAt": "2025-11-06T16:46:53.404137",
+    "returnedAt": null
+  },
+  {
+    "id": "55966f15-3ecf-4a00-9314-12bd7ceb77ab",
+    "bookId": "bb2b8156-1614-41a2-b7cd-3e8dd68b524b",
+    "memberId": "a688ba08-416e-4a2b-afb9-97e11f06204c",
+    "borrowedAt": "2025-11-01T16:46:53.404175",
+    "dueAt": "2025-11-15T16:46:53.404175",
+    "returnedAt": null
+  },
+  {
+    "id": "1763612120648",
+    "bookId": "11196be0-b7ae-4810-a1af-66b810003b1b",
+    "studentId": "0c0fc66d-1dd8-4d99-a587-93d57b553006",
+    "borrowedAt": "2025-11-20T04:15:20.648Z"
+  },
+  {
+    "id": "1763613257956",
+    "bookId": "11196be0-b7ae-4810-a1af-66b810003b1b",
+    "studentId": "1763602040630",
+    "borrowedAt": "2025-11-20T04:34:17.956Z"
+  },
+  {
+    "id": "1763613258997",
+    "bookId": "2d0a141b-75a3-425b-9a16-dbc9c0029b95",
+    "studentId": "1763602040630",
+    "borrowedAt": "2025-11-20T04:34:18.997Z"
+  },
+  {
+    "id": "1763614572948",
+    "bookId": "734ddf6d-dd31-4154-a3de-b393065edaad",
+    "studentId": "1763614521987",
+    "borrowedAt": "2025-11-20T04:56:12.948Z"
+  }
+]

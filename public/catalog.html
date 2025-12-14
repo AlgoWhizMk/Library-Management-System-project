@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Catalog — The Archives</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/catalog.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">The Archives</div>
+    <nav class="menu">
+      <a class="item" href="/catalog.html">Catalog</a>
+      <a class="item" href="/student-login.html">Student</a>
+      <a class="item" href="/admin-login.html">Admin</a>
+    </nav>
+  </aside>
+
+  <main class="main" style="margin-left:300px;padding-top:40px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h1>Catalog</h1>
+        <p class="sub">Search and browse the collection</p>
+      </div>
+      <div>
+        <input id="search" placeholder="Search by title or author" style="padding:10px;border-radius:12px;border:1px solid #e8e6e3;width:300px">
+      </div>
+    </div>
+
+    <div id="list" style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px"></div>
+  </main>
+</body>
+</html>

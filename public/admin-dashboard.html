@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin Dashboard — Library Management</title>
+
+<!-- Simple internal styles so you can paste directly -->
+<style>
+  :root{
+    --bg:#F8F5F0;
+    --card:#fff;
+    --accent:#D5B895;
+    --accent-dark:#c3a27f;
+    --muted:#6b5a4a;
+    --deep:#4C3A2E;
+    --glass: rgba(255,255,255,0.7);
+    --shadow: 0 12px 30px rgba(0,0,0,0.09);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  a{color:inherit}
+  .wrap{max-width:1300px;margin:32px auto;padding:18px}
+
+  /* header */
+  header.top {
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#f6f0ea);
+    box-shadow:var(--shadow);position:sticky;top:20px;z-index:40;
+  }
+  .brand {display:flex;gap:12px;align-items:center}
+  .brand .logo{
+    width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  }
+  .brand h1{margin:0;font-size:20px;color:var(--deep);letter-spacing:0.2px}
+  .brand p{margin:0;font-size:13px;color:var(--muted)}
+
+  .top-actions{display:flex;gap:10px;align-items:center}
+  .btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#fff;font-weight:600;cursor:pointer;transition:all .18s}
+  .btn.ghost{background:transparent;border:1px solid #e6d7c4;color:var(--deep)}
+  .search{
+    display:flex;align-items:center;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,0.04)
+  }
+  .search input{border:none;outline:none;padding:8px 10px;font-size:14px;width:260px;background:transparent}
+
+  /* grid layout */
+  .grid{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:22px;align-items:start}
+  /* left sidebar */
+  .sidebar{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+  .sidebar h3{margin:0 0 10px;color:var(--deep)}
+  .stat{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbf7f2)}
+  .stat .num{font-size:20px;font-weight:700;color:var(--deep)}
+  .stat small{display:block;color:var(--muted)}
+
+  .nav-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .nav-list button{all:unset;padding:10px;border-radius:8px;cursor:pointer;color:var(--deep);font-weight:600}
+  .nav-list button.active{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white}
+
+  /* main content */
+  .content{min-height:520px}
+  .cards{display:flex;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+  .card{flex:1;min-width:220px;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+  .card h4{margin:0;color:var(--muted);font-size:13px}
+  .card p{margin:8px 0 0;font-size:22px;color:var(--deep);font-weight:700}
+
+  /* book table / lists */
+  .tools{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .select,select{padding:8px;border-radius:10px;border:1px solid #e6d6c2;background:#fff}
+  table{width:100%;border-collapse:collapse;background:transparent}
+  thead th{background:linear-gradient(180deg,#f6f0ea,#fff);text-align:left;padding:12px;border-bottom:1px solid #eee;color:var(--deep);font-weight:700}
+  tbody td{padding:12px;border-bottom:1px solid #f0e8df;color:#5a4638;font-size:14px}
+  .actions button{margin-right:8px;padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+
+  .edit-btn{background:#f7f2ee;border:1px solid #e6d6c2}
+  .del-btn{background:#ffe9e8;border:1px solid #f0bdbd;color:#8a3b3b}
+  .approve-btn{background:#dff1df;border:1px solid #b8e0b0;color:#2b6c2b}
+
+  /* modal */
+  .modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:60}
+  .modal{width:720px;background:var(--card);padding:20px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.25)}
+  .modal h3{margin-top:0}
+  .row{display:flex;gap:12px}
+  .col{flex:1}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e7dccb;background:#fbf8f5;font-size:14px}
+
+  /* small screens */
+  @media (max-width:980px){
+    .wrap{padding:14px}
+    .grid{grid-template-columns:1fr; }
+    .brand h1{font-size:18px}
+    .search input{width:140px}
+    .modal{width:90%}
+  }
+
+  /* subtle animations */
+  .fade-in{opacity:0;transform:translateY(10px);animation:fadeIn .5s forwards}
+  @keyframes fadeIn{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="top fade-in" role="banner">
+    <div class="brand">
+      <div class="logo">LB</div>
+      <div>
+        <h1>Library — Admin Console</h1>
+        <p>Manage books, students, and loans</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="search" title="Search books">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:.9"><path d="M21 21l-4.35-4.35" stroke="#7a5f48" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="globalSearch" placeholder="Search title / author / category">
+      </div>
+
+      <select id="filterCategory" class="select" title="Filter category">
+        <option value="all">All categories</option>
+      </select>
+
+      <select id="sortBy" class="select" title="Sort">
+        <option value="latest">Newest</option>
+        <option value="az">A → Z</option>
+      </select>
+
+      <button class="btn" id="openAddBook">Add Book</button>
+      <button class="btn ghost" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar fade-in">
+      <h3>Overview</h3>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="stat"><div style="flex:1"><small>Total books</small><div class="num" id="statTotalBooks">0</div></div></div>
+        <div class="stat"><div style="flex:1"><small>Active loans</small><div class="num" id="statLoans">0</div></div></div>
+        <div class="stat"><div style="flex:1"><small>Total students</small><div class="num" id="statStudents">0</div></div></div>
+      </div>
+
+      <div class="nav-list" style="margin-top:18px">
+        <button class="active" data-view="booksView">Books</button>
+        <button data-view="loansView">Loans</button>
+        <button data-view="studentsView">Students</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content fade-in">
+
+      <!-- STATS CARDS -->
+      <div class="cards" id="topCards">
+        <div class="card"><h4>Total inventory</h4><p id="cardInventory">0</p></div>
+        <div class="card"><h4>Borrowed now</h4><p id="cardBorrowed">0</p></div>
+        <div class="card"><h4>Overdue</h4><p id="cardOverdue">0</p></div>
+      </div>
+
+      <!-- BOOKS VIEW -->
+      <section id="booksView">
+        <div class="tools">
+          <div style="flex:1"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn ghost" id="refreshBooks">Refresh</button>
+          </div>
+        </div>
+
+        <div style="overflow:auto;border-radius:12px;background:transparent">
+          <table id="booksTable">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Copies</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksTbody">
+              <!-- injected -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LOANS VIEW -->
+      <section id="loansView" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0;color:var(--deep)">Active Loans</h3>
+          <button class="btn ghost" id="refreshLoans">Refresh</button>
+        </div>
+
+        <div style="margin-top:12px;overflow:auto;border-radius:12px">
+          <table>
+            <thead>
+              <tr><th>Book</th><th>Student</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="loansTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STUDENTS VIEW -->
+      <section id="studentsView" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0;color:var(--deep)">Students</h3>
+          <button class="btn ghost" id="refreshStudents">Refresh</button>
+        </div>
+
+        <div style="margin-top:12px;overflow:auto">
+          <table>
+            <thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+            <tbody id="studentsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL: Add / Edit Book -->
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">Add Book</h3>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:2">
+        <div class="field"><label>Title</label><input id="m_title"></div>
+        <div class="field"><label>Author</label><input id="m_author"></div>
+        <div class="field"><label>Category</label><input id="m_category"></div>
+        <div class="field"><label>Cover URL</label><input id="m_cover" placeholder="/assets/books/placeholder.svg"></div>
+      </div>
+      <div style="flex:1">
+        <div class="field"><label>Total Copies</label><input id="m_total" type="number" value="1" min="1"></div>
+        <div class="field"><label>Is Reference</label><select id="m_ref"><option value="false">No</option><option value="true">Yes</option></select></div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn ghost" id="closeModal">Cancel</button>
+      <button class="btn" id="saveBook">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- tiny script -->
+<script>
+/* ------------- quick helper ------------- */
+const el = sel => document.querySelector(sel);
+const elAll = sel => document.querySelectorAll(sel);
+const api = (u, opts) => fetch(u, opts).then(r => r.ok ? r.json().catch(()=>({})) : r.json().catch(()=>({})));
+
+let editBookId = null;
+let categoriesSet = new Set();
+
+/* ------------- view switching ------------- */
+elAll('.nav-list button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    elAll('.nav-list button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const view = btn.getAttribute('data-view');
+    ['booksView','loansView','studentsView'].forEach(v=> {
+      el('#'+v).style.display = (v===view ? 'block' : 'none');
+    });
+  });
+});
+
+/* ------------- modal controls ------------- */
+const openModal = () => { el('#modalBack').style.display='flex'; }
+const closeModal = () => { el('#modalBack').style.display='none'; editBookId = null; resetModal(); el('#modalTitle').innerText='Add Book'; }
+el('#openAddBook').addEventListener('click', ()=>{ resetModal(); editBookId=null; el('#modalTitle').innerText='Add Book'; openModal(); });
+el('#closeModal').addEventListener('click', closeModal);
+window.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+function resetModal(){
+  el('#m_title').value=''; el('#m_author').value=''; el('#m_category').value=''; el('#m_cover').value=''; el('#m_total').value=1; el('#m_ref').value='false';
+}
+
+/* ------------- load initial stats & lists ------------- */
+async function loadAll(){
+  await loadBooks();
+  await loadStudents();
+  await loadLoans();
+  populateFilters();
+}
+
+async function loadBooks(){
+  const q = el('#globalSearch').value.trim();
+  const sort = el('#sortBy').value;
+  const cat = el('#filterCategory').value;
+
+  let url = '/api/books';
+  const params = new URLSearchParams();
+  if(q) params.set('q', q);
+  if(cat && cat!=='all') params.set('category', cat);
+  if(sort) params.set('sort', sort);
+  if([...params].length) url += '?' + params.toString();
+
+  const books = await api(url);
+  const tbody = el('#booksTbody');
+  tbody.innerHTML = '';
+
+  categoriesSet = new Set([...categoriesSet]);
+  if(Array.isArray(books)) {
+    books.forEach(b=>{
+      categoriesSet.add(b.category || 'Uncategorized');
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${escapeHtml(b.title||'—')}</td>
+        <td>${escapeHtml(b.author||'—')}</td>
+        <td>${escapeHtml(b.category||'—')}</td>
+        <td>${(b.availableCopies ?? b.totalCopies) + ' / ' + (b.totalCopies ?? 0)}</td>
+        <td class="actions">
+          <button class="edit-btn" data-id="${b.id}">Edit</button>
+          <button class="del-btn" data-id="${b.id}">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+  } else {
+    tbody.innerHTML = '<tr><td colspan="5">No books</td></tr>';
+  }
+
+  // attach listeners
+  elAll('.edit-btn').forEach(btn=>{
+    btn.onclick = (e)=> {
+      const id = btn.getAttribute('data-id'); startEditBook(id);
+    };
+  });
+  elAll('.del-btn').forEach(btn=>{
+    btn.onclick = async ()=> {
+      if(!confirm('Delete this book?')) return;
+      const id = btn.getAttribute('data-id');
+      const res = await api('/api/books/' + id, { method: 'DELETE' });
+      if(res.ok) { notify('Book deleted'); loadBooks(); } else notify('Delete failed');
+    };
+  });
+
+  // stats
+  el('#statTotalBooks').innerText = Array.isArray(books) ? books.length : 0;
+  el('#cardInventory').innerText = Array.isArray(books) ? books.reduce((s,b)=>(s + (b.totalCopies||0)),0) : 0;
+  // borrowed and available counts computed in loans load
+}
+
+/* ------------- students ------------- */
+async function loadStudents(){
+  const students = await api('/api/students').catch(()=>[]);
+  const tbody = el('#studentsTbody');
+  tbody.innerHTML = '';
+  if(Array.isArray(students) && students.length){
+    students.forEach(s=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${escapeHtml(s.username||'—')}</td><td>${escapeHtml(s.name||'—')}</td><td>${escapeHtml(s.email||'—')}</td>
+        <td><button class="del-btn" data-id="${s.id}">Delete</button></td>`;
+      tbody.appendChild(tr);
+    });
+    elAll('.del-btn').forEach(btn=>{
+      btn.onclick = async ()=> {
+        const id = btn.getAttribute('data-id');
+        if(!confirm('Delete student?')) return;
+        const res = await api('/api/students/' + id, { method: 'DELETE' });
+        if(res.ok) { notify('Student removed'); loadStudents(); } else notify('Remove failed');
+      };
+    });
+    el('#statStudents').innerText = students.length;
+  } else {
+    tbody.innerHTML = '<tr><td colspan="4">No students</td></tr>';
+    el('#statStudents').innerText = 0;
+  }
+}
+
+/* ------------- loans ------------- */
+async function loadLoans(){
+  const loans = await api('/api/loans').catch(()=>[]);
+  const tbody = el('#loansTbody');
+  tbody.innerHTML = '';
+
+  let active = 0, overdue = 0;
+  if(Array.isArray(loans) && loans.length){
+    loans.forEach(l=>{
+      active++;
+      const due = l.dueAt ? new Date(l.dueAt) : null;
+      const borrowed = l.borrowedAt ? new Date(l.borrowedAt) : null;
+      const isOver = due && (new Date() > due);
+      if(isOver) overdue++;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${escapeHtml(l.bookTitle||l.bookId||'—')}</td>
+        <td>${escapeHtml(l.studentName || l.memberId || '—')}</td>
+        <td>${borrowed ? borrowed.toLocaleDateString() : '—'}</td>
+        <td>${due ? due.toLocaleDateString() : '—'}</td>
+        <td>${l.returnedAt ? 'Returned' : (isOver ? 'Overdue' : 'Active')}</td>
+        <td>
+          ${l.returnedAt ? '' : `<button class="approve-btn" data-id="${l.id}">Mark returned</button>`}
+        </td>`;
+      tbody.appendChild(tr);
+    });
+    elAll('.approve-btn').forEach(b=>{
+      b.onclick = async ()=> {
+        const id = b.getAttribute('data-id');
+        if(!confirm('Mark this loan as returned?')) return;
+        // try multiple endpoint styles (flexible)
+        let res = await api('/api/loans/return', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ loanId:id }) }).catch(()=>null);
+        if(!res || !res.ok) res = await api('/api/loans/' + id + '/return', { method:'POST' }).catch(()=>null);
+        if(res && res.ok) { notify('Marked returned'); loadLoans(); loadBooks(); } else notify('Action failed');
+      };
+    });
+  } else {
+    tbody.innerHTML = '<tr><td colspan="6">No active loans</td></tr>';
+  }
+
+  el('#statLoans').innerText = active;
+  el('#cardBorrowed').innerText = active;
+  el('#cardOverdue').innerText = overdue;
+}
+
+/* ------------- form save ------------- */
+el('#saveBook').addEventListener('click', async ()=>{
+  const payload = {
+    title: el('#m_title').value.trim(),
+    author: el('#m_author').value.trim(),
+    category: el('#m_category').value.trim(),
+    cover: el('#m_cover').value.trim(),
+    totalCopies: Number(el('#m_total').value) || 1,
+    isReference: (el('#m_ref').value === 'true')
+  };
+
+  if(!payload.title || !payload.author){
+    notify('Title & Author required'); return;
+  }
+
+  if(editBookId){
+    // update
+    const res = await api('/api/books/' + editBookId, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    if(res && res.ok){ notify('Book updated'); closeModal(); loadBooks(); } else notify('Update failed');
+  } else {
+    const res = await api('/api/books', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    if(res && res.ok){ notify('Book added'); closeModal(); loadBooks(); } else notify('Add failed');
+  }
+});
+
+/* ------------- Edit flow ------------- */
+async function startEditBook(id){
+  // fetch single book if endpoint exists
+  const b = await api('/api/books/' + id).catch(()=>null);
+  editBookId = id;
+  el('#modalTitle').innerText = 'Edit Book';
+  if(b && b.id){
+    el('#m_title').value = b.title||'';
+    el('#m_author').value = b.author||'';
+    el('#m_category').value = b.category||'';
+    el('#m_cover').value = b.cover||'';
+    el('#m_total').value = b.totalCopies||1;
+    el('#m_ref').value = b.isReference ? 'true' : 'false';
+  } else {
+    // fallback to loading books list and find
+    const books = await api('/api/books');
+    const book = (books||[]).find(x=>x.id==id);
+    if(book){
+      el('#m_title').value = book.title||'';
+      el('#m_author').value = book.author||'';
+      el('#m_category').value = book.category||'';
+      el('#m_cover').value = book.cover||'';
+      el('#m_total').value = book.totalCopies||1;
+      el('#m_ref').value = book.isReference ? 'true' : 'false';
+    }
+  }
+  openModal();
+}
+
+/* ------------- helpers ------------- */
+function escapeHtml(s){ if(!s) return ''; return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+function notify(msg){ alert(msg); }
+
+/* ------------- filter/populate categories ------------- */
+function populateFilters(){
+  const sel = el('#filterCategory');
+  const current = sel.value;
+  sel.innerHTML = '<option value="all">All categories</option>';
+  Array.from(categoriesSet).sort().forEach(c=>{
+    const o = document.createElement('option'); o.value=c; o.textContent=c; if(c===current) o.selected=true; sel.appendChild(o);
+  });
+}
+
+/* ------------- search & filter handlers ------------- */
+el('#globalSearch').addEventListener('input', ()=>{ debounce(loadBooks, 420) });
+el('#filterCategory').addEventListener('change', ()=> loadBooks());
+el('#sortBy').addEventListener('change', ()=> loadBooks());
+el('#refreshBooks').addEventListener('click', ()=> loadBooks());
+el('#refreshLoans').addEventListener('click', ()=> loadLoans());
+el('#refreshStudents').addEventListener('click', ()=> loadStudents());
+
+/* ------------- logout ------------- */
+el('#logoutBtn').addEventListener('click', async ()=>{
+  await api('/api/auth/logout', { method:'POST' }).catch(()=>null);
+  window.location.href = '/admin-login.html';
+});
+
+/* ------------- debounce util ------------- */
+function debounce(fn, t=300){
+  let timer; return () => { clearTimeout(timer); timer = setTimeout(fn, t); };
+}
+
+/* ------------- initial auth check (admin) ------------- */
+(async function init(){
+  // attempt to fetch /api/auth/me or admin-me
+  let me = await api('/api/auth/me').catch(()=>null);
+  if(!me || !me.role) me = await api('/api/auth/admin-me').catch(()=>null);
+
+  if(!me || me.role !== 'admin'){
+    // redirect to admin login if not logged in
+    // allow open view if wants (optional)
+    // window.location.href = '/admin-login.html';
+    console.warn('No admin session detected (frontend check). Proceeding but backend will protect endpoints.');
+  }
+
+  await loadAll();
+})();
+
+</script>
+</body>
+</html>

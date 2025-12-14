@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Loans – Library</title>
+
+<style>
+body {
+  margin: 0;
+  background: #F8F5F0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: #E8DFD3;
+  padding: 30px 20px;
+  box-shadow: 4px 0 20px #00000010;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar a {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: #F6EFE7;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #4C3A2E;
+}
+
+.sidebar a:hover {
+  background: #decbb6;
+}
+
+.main {
+  flex: 1;
+  padding: 35px;
+}
+
+.book-card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px #00000015;
+  margin-bottom: 20px;
+}
+
+.return-btn {
+  background: #b47c7c;
+  color: white;
+  width: 100%;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <a href="/student-dashboard.html">Dashboard</a>
+  <a style="background:#c3a27f;color:white;">My Loans</a>
+  <a id="logout" style="margin-top:auto;background:#c58888;color:white;">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+  <h1>My Borrowed Books</h1>
+
+  <div id="loanList"></div>
+</div>
+
+<script>
+// LOAD LOANS
+async function loadLoans() {
+  const resLoans = await fetch("/api/loans/student", { credentials: "include" });
+  const loans = await resLoans.json();
+
+  const container = document.getElementById("loanList");
+
+  if (!Array.isArray(loans) || loans.length === 0) {
+    container.innerHTML = "<p>You have not borrowed any books.</p>";
+    return;
+  }
+
+  const resBooks = await fetch("/api/books", { credentials: "include" });
+  const books = await resBooks.json();
+
+  container.innerHTML = "";
+
+  loans.forEach(l => {
+    const book = books.find(b => b.id === l.bookId);
+    if (!book) return;
+
+    const card = document.createElement("div");
+    card.className = "book-card";
+
+    card.innerHTML = `
+      <h3>${book.title}</h3>
+      <p>Author: ${book.author}</p>
+      <p>Category: ${book.category}</p>
+      <button class="return-btn" onclick="returnBook('${book.id}', this)">Return</button>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+// RETURN BOOK (NO RELOAD)
+async function returnBook(bookId, btn) {
+  btn.disabled = true;
+  btn.innerText = "Returning...";
+
+  await fetch("/api/loans/return/" + bookId, {
+    method: "POST",
+    credentials: "include"
+  });
+
+  loadLoans();
+}
+
+// LOGOUT
+document.getElementById("logout").onclick = () => {
+  fetch("/api/auth/logout", { credentials: "include" })
+    .then(() => (window.location.href = "/student-login.html"));
+};
+
+loadLoans();
+</script>
+
+</body>
+</html>

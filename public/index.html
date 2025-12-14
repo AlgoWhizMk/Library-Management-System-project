@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Library Portal</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+/* -------- BASE -------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #F8F5F0;
+  color: #333;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; }
+
+/* -------- NAVBAR -------- */
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  align-items: center;
+  background: #ffffffcc;
+  backdrop-filter: blur(8px);
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #eee;
+}
+
+nav .logo {
+  font-size: 26px;
+  font-weight: 600;
+  color: #5E4630;
+}
+
+nav .nav-links a {
+  margin-left: 30px;
+  color: #5E4630;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* -------- HERO -------- */
+.hero {
+  margin-top: 120px;
+  padding: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-text {
+  width: 50%;
+  animation: slideLeft 1s ease;
+}
+
+.hero-text h1 {
+  font-size: 56px;
+  color: #4C3A2E;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-top: 15px;
+  color: #6b5a4a;
+}
+
+.hero-text .cta {
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-right: 15px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: #D5B895;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #c3a27f;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #D5B895;
+  color: #D5B895;
+  transition: 0.3s;
+}
+
+.btn-outline:hover {
+  background: #D5B895;
+  color: #fff;
+}
+
+/* -------- HERO IMAGE -------- */
+.hero img {
+  width: 480px;
+  animation: fadeIn 1.5s ease;
+}
+
+/* -------- FEATURES -------- */
+.features {
+  padding: 60px 80px;
+}
+
+.features h2 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: #4C3A2E;
+}
+
+.feature-grid {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.feature-card {
+  width: 28%;
+  background: #fff;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 10px 30px #00000010;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+
+.feature-card img {
+  width: 70px;
+  margin-bottom: 15px;
+}
+
+/* -------- SAMPLE BOOKS -------- */
+.sample-section {
+  padding: 60px 80px;
+}
+
+.sample-books {
+  display: flex;
+  justify-content: space-around;
+}
+
+.book {
+  width: 180px;
+  text-align: center;
+  animation: fadeUp 1s ease;
+}
+
+.book img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px #00000010;
+}
+
+.book p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #4C3A2E;
+}
+
+/* -------- FOOTER -------- */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #EDE6DF;
+  margin-top: 40px;
+  color: #4C3A2E;
+}
+
+/* -------- ANIMATIONS -------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">📚 Campus Library</div>
+
+  <div class="nav-links">
+    <a href="/catalog.html">Catalog</a>
+    <a href="/student-login.html">Student Login</a>
+    <a href="/admin-login.html">Admin Login</a>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Welcome to the <br> Digital Library Portal</h1>
+    <p>Your gateway to books, knowledge, and academic success — all in one place.</p>
+
+    <div class="cta">
+      <a href="/catalog.html"><button class="btn btn-primary">Browse Books</button></a>
+      <a href="/student-login.html"><button class="btn btn-outline">Student Login</button></a>
+    </div>
+  </div>
+
+  <img src="https://cdn-icons-png.flaticon.com/512/5595/5595033.png">
+</section>
+
+
+<!-- FEATURES -->
+<section class="features">
+  <h2>What You Can Do</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <img src="/assets/icons/user.svg">
+      <h3>Students</h3>
+      <p>Borrow books, track due dates, view history & more.</p>
+    </div>
+
+    <div class="feature-card">
+      <img src="/assets/icons/book.svg">
+      <h3>Explore Books</h3>
+      <p>Search by title, author, category & access details.</p>
+    </div>
+
+    <div class="feature-card">
+      <img src="/assets/icons/search.svg">
+      <h3>Admin Panel</h3>
+      <p>Manage books, students & loan records.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SAMPLE BOOKS -->
+<section class="sample-section">
+  <h2 style="text-align:center;">Popular Books</h2>
+
+  <div class="sample-books">
+    <div class="book">
+      <img src="/assets/books/placeholder.svg">
+      <p>The Great Gatsby</p>
+    </div>
+
+    <div class="book">
+      <img src="/assets/books/placeholder.svg">
+      <p>Data Structures in C</p>
+    </div>
+
+    <div class="book">
+      <img src="/assets/books/placeholder.svg">
+      <p>Artificial Intelligence</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Campus Library Management – All Rights Reserved
+</footer>
+
+</body>
+</html>

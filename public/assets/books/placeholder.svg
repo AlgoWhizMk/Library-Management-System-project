@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="820" viewBox="0 0 600 820">
+  <rect width="100%" height="100%" rx="20" fill="#f7efe2"></rect>
+  <g transform="translate(40,60)">
+    <rect width="520" height="700" rx="14" fill="#fff" stroke="#efe1c9"></rect>
+    <rect y="30" x="30" width="460" height="120" rx="6" fill="#f1eadf"></rect>
+    <rect y="180" x="30" width="380" height="10" rx="5" fill="#efe1c9"></rect>
+    <rect y="200" x="30" width="420" height="8" rx="5" fill="#efe1c9"></rect>
+    <rect y="260" x="30" width="380" height="8" rx="5" fill="#efe1c9"></rect>
+    <text x="50" y="420" font-family="Inter, sans-serif" fill="#b89d58" font-size="28">Book cover</text>
+  </g>
+</svg>

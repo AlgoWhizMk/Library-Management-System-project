@@ -1,0 +1,13 @@
+{
+  "notes": "Place these files inside your project's data/ or root where your storage utils read from. Update paths if needed.",
+  "files": [
+    "books.json",
+    "students.json",
+    "loans.json",
+    "admins.json"
+  ],
+  "default_admin": {
+    "username": "admin",
+    "password": "password"
+  }
+}

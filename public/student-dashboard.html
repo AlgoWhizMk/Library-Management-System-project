@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard – Library</title>
+
+<style>
+/* GLOBAL */
+body {
+  margin: 0;
+  background: #F8F5F0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: #E8DFD3;
+  padding: 30px 20px;
+  box-shadow: 4px 0 20px #00000010;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  font-size: 24px;
+  color: #4C3A2E;
+  margin-bottom: 25px;
+}
+
+.sidebar a {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: #F6EFE7;
+  border-radius: 10px;
+  color: #4C3A2E;
+  text-decoration: none;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #decbb6;
+}
+
+.logout-btn {
+  margin-top: auto;
+  background: #c58888 !important;
+  color: white !important;
+}
+
+/* MAIN AREA */
+.main {
+  flex: 1;
+  padding: 35px;
+  overflow-y: auto;
+  animation: fadeUp 0.7s ease;
+}
+
+h1 {
+  font-size: 30px;
+  color: #4C3A2E;
+}
+
+/* STAT CARDS */
+.stats {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px #00000015;
+  text-align: center;
+  animation: fadeUp 0.8s ease;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #4C3A2E;
+}
+
+.stat-card p {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #7c614c;
+}
+
+/* BOOK LIST */
+.section-title {
+  margin-top: 40px;
+  font-size: 26px;
+  color: #4C3A2E;
+}
+
+.book-list {
+  margin-top: 20px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.book-card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px #00000015;
+  transition: 0.3s;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+}
+
+.book-card h4 {
+  margin: 0 0 6px;
+  color: #3d2f25;
+}
+
+.book-card p {
+  margin: 3px 0;
+  color: #6b5a4a;
+  font-size: 14px;
+}
+
+.borrow-btn,
+.return-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.borrow-btn {
+  background: #D5B895;
+  color: white;
+}
+
+.borrow-btn:hover {
+  background: #c3a27f;
+}
+
+.return-btn {
+  background: #b47c7c;
+  color: white;
+}
+
+.return-btn:hover {
+  background: #a06565;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Library Portal</h2>
+
+  <a href="#">Dashboard</a>
+  <a href="/student-loans.html">My Loans</a>
+
+  <a class="logout-btn" href="#" id="logout">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <h1>Welcome, <span id="studentName"></span> 👋</h1>
+
+  <div class="stats">
+    <div class="stat-card">
+      <h3>Books Borrowed</h3>
+      <p id="borrowedCount">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>Available Books</h3>
+      <p id="availableCount">0</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Available Books</h2>
+  <div class="book-list" id="availableBooks"></div>
+
+  <h2 class="section-title">Your Borrowed Books</h2>
+  <div class="book-list" id="borrowedBooks"></div>
+</div>
+
+<script>
+// FETCH STUDENT DATA
+async function loadDashboard() {
+  const resUser = await fetch("/api/auth/me", {
+    credentials: "include"
+  });
+
+  const user = await resUser.json();
+
+  if (!user.ok || user.user.role !== "student") {
+    window.location.href = "/student-login.html";
+    return;
+  }
+
+  document.getElementById("studentName").innerText = user.user.name;
+
+  // BOOKS
+  const resBooks = await fetch("/api/books", {
+    credentials: "include"
+  });
+  const books = await resBooks.json();
+
+  const resLoans = await fetch("/api/loans/student", {
+    credentials: "include"
+  });
+  const myLoans = await resLoans.json();
+
+  const borrowedIDs = myLoans.map(l => l.bookId);
+
+  let borrowedListHTML = "";
+  let availableListHTML = "";
+
+  books.forEach(book => {
+    const isBorrowed = borrowedIDs.includes(book.id);
+
+    if (isBorrowed) {
+      borrowedListHTML += createBorrowedCard(book);
+    } else {
+      availableListHTML += createBookCard(book);
+    }
+  });
+
+  document.getElementById("borrowedBooks").innerHTML = borrowedListHTML;
+  document.getElementById("availableBooks").innerHTML = availableListHTML;
+
+  document.getElementById("borrowedCount").innerText = borrowedIDs.length;
+  document.getElementById("availableCount").innerText = books.length - borrowedIDs.length;
+}
+
+// CARD COMPONENTS
+function createBookCard(book) {
+  return `
+    <div class="book-card">
+      <h4>${book.title}</h4>
+      <p>Author: ${book.author}</p>
+      <p>Category: ${book.category}</p>
+      <button class="borrow-btn" onclick="borrowBook('${book.id}')">Borrow</button>
+    </div>
+  `;
+}
+
+function createBorrowedCard(book) {
+  return `
+    <div class="book-card">
+      <h4>${book.title}</h4>
+      <p>Author: ${book.author}</p>
+      <p>Category: ${book.category}</p>
+      <button class="return-btn" onclick="returnBook('${book.id}')">Return</button>
+    </div>
+  `;
+}
+
+// BORROW
+async function borrowBook(bookId) {
+  const res = await fetch("/api/loans/borrow/" + bookId, {
+    method: "POST",
+    credentials: "include"
+  });
+  const data = await res.json();
+
+  if (!data.ok) {
+    alert(data.error);
+  } else {
+    loadDashboard();
+  }
+}
+
+// RETURN
+async function returnBook(bookId) {
+  await fetch("/api/loans/return/" + bookId, {
+    method: "POST",
+    credentials: "include"
+  });
+  loadDashboard();
+}
+
+// LOGOUT
+document.getElementById("logout").onclick = () => {
+  fetch("/api/auth/logout", {
+    credentials: "include"
+  }).then(() => {
+    window.location.href = "/student-login.html";
+  });
+};
+
+loadDashboard();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "39032f93-84c4-4e45-8b21-f9cc4374f78b",
+    "role": "admin",
+    "username": "admin",
+    "password": "password",
+    "name": "Library Admin",
+    "email": "admin@library.local",
+    "createdAt": "2025-11-19T16:46:53.401080"
+  }
+]

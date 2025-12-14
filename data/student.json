@@ -1,0 +1,470 @@
+[
+  {
+    "id": "42e793fe-c634-4acd-aea7-121036a33bd6",
+    "role": "student",
+    "username": "user001",
+    "password": "password",
+    "name": "Aria Shah",
+    "email": "user001@college.edu",
+    "createdAt": "2023-11-07T16:46:53.399628"
+  },
+  {
+    "id": "c36cdd34-0455-448a-ac1c-c39e02121066",
+    "role": "student",
+    "username": "user002",
+    "password": "password",
+    "name": "Sana Nair",
+    "email": "user002@college.edu",
+    "createdAt": "2024-01-04T16:46:53.399694"
+  },
+  {
+    "id": "fe87e119-d2fc-4a8d-abb5-4b79ac4ae238",
+    "role": "student",
+    "username": "user003",
+    "password": "password",
+    "name": "Sahil Kumar",
+    "email": "user003@college.edu",
+    "createdAt": "2023-09-14T16:46:53.399709"
+  },
+  {
+    "id": "3b9d786d-e987-4bb9-84cd-ac53d64c27fd",
+    "role": "student",
+    "username": "user004",
+    "password": "password",
+    "name": "Leela Patel",
+    "email": "user004@college.edu",
+    "createdAt": "2024-06-20T16:46:53.399721"
+  },
+  {
+    "id": "abb25ac5-4f56-4228-855a-1452dcaeae7a",
+    "role": "student",
+    "username": "user005",
+    "password": "password",
+    "name": "Komal Singh",
+    "email": "user005@college.edu",
+    "createdAt": "2023-11-12T16:46:53.399733"
+  },
+  {
+    "id": "a603e0cd-3506-4566-b3e8-ff3faccc41bc",
+    "role": "student",
+    "username": "user006",
+    "password": "password",
+    "name": "Meera Shah",
+    "email": "user006@college.edu",
+    "createdAt": "2024-01-18T16:46:53.399744"
+  },
+  {
+    "id": "2af1c5d2-2d8c-4a7e-8408-57e7e85ae0b8",
+    "role": "student",
+    "username": "user007",
+    "password": "password",
+    "name": "Suman Rao",
+    "email": "user007@college.edu",
+    "createdAt": "2024-09-04T16:46:53.399756"
+  },
+  {
+    "id": "6bf5d7c4-46bf-48a2-829b-a7323b6c9a15",
+    "role": "student",
+    "username": "user008",
+    "password": "password",
+    "name": "Komal Kumar",
+    "email": "user008@college.edu",
+    "createdAt": "2024-12-01T16:46:53.399770"
+  },
+  {
+    "id": "d5ccaa1c-1eec-4515-83f0-295f7de4a30a",
+    "role": "student",
+    "username": "user009",
+    "password": "password",
+    "name": "Kavita Rao",
+    "email": "user009@college.edu",
+    "createdAt": "2023-09-08T16:46:53.399782"
+  },
+  {
+    "id": "316520a2-be27-440a-947f-e9d51c1ea92a",
+    "role": "student",
+    "username": "user010",
+    "password": "password",
+    "name": "Bhavya Nair",
+    "email": "user010@college.edu",
+    "createdAt": "2024-09-30T16:46:53.399794"
+  },
+  {
+    "id": "b9fbb2bf-fd88-4d55-8116-b35e39fc93c8",
+    "role": "student",
+    "username": "user011",
+    "password": "password",
+    "name": "Gauri Menon",
+    "email": "user011@college.edu",
+    "createdAt": "2025-01-03T16:46:53.399810"
+  },
+  {
+    "id": "54ae69a8-e0b4-4d84-9ee6-9dec137b7aaf",
+    "role": "student",
+    "username": "user012",
+    "password": "password",
+    "name": "Amit Rao",
+    "email": "user012@college.edu",
+    "createdAt": "2025-03-19T16:46:53.399826"
+  },
+  {
+    "id": "faa0e06d-60ac-4a38-8ddf-54947c97069b",
+    "role": "student",
+    "username": "user013",
+    "password": "password",
+    "name": "Shaurya Nair",
+    "email": "user013@college.edu",
+    "createdAt": "2024-11-21T16:46:53.399842"
+  },
+  {
+    "id": "5178cebf-3b53-472f-90da-e4e9b0934735",
+    "role": "student",
+    "username": "user014",
+    "password": "password",
+    "name": "Aria Menon",
+    "email": "user014@college.edu",
+    "createdAt": "2023-09-21T16:46:53.399859"
+  },
+  {
+    "id": "f57e4bae-eebb-4ecd-842c-2ce431a8d602",
+    "role": "student",
+    "username": "user015",
+    "password": "password",
+    "name": "Leela Desai",
+    "email": "user015@college.edu",
+    "createdAt": "2024-04-17T16:46:53.399917"
+  },
+  {
+    "id": "100eceb3-b2e8-4509-9ff4-4b61798ae0b0",
+    "role": "student",
+    "username": "user016",
+    "password": "password",
+    "name": "Siddharth Shah",
+    "email": "user016@college.edu",
+    "createdAt": "2024-11-24T16:46:53.399936"
+  },
+  {
+    "id": "348ca906-f9cc-4704-8e96-bed34993a49f",
+    "role": "student",
+    "username": "user017",
+    "password": "password",
+    "name": "Karan Nair",
+    "email": "user017@college.edu",
+    "createdAt": "2025-05-14T16:46:53.399953"
+  },
+  {
+    "id": "e4f002ac-06e2-41dd-861e-7e176fe9e813",
+    "role": "student",
+    "username": "user018",
+    "password": "password",
+    "name": "Kriti Desai",
+    "email": "user018@college.edu",
+    "createdAt": "2025-02-18T16:46:53.399968"
+  },
+  {
+    "id": "7f997a0d-3610-48e4-b67f-013dacb53830",
+    "role": "student",
+    "username": "user019",
+    "password": "password",
+    "name": "Rahul Rao",
+    "email": "user019@college.edu",
+    "createdAt": "2023-10-08T16:46:53.400001"
+  },
+  {
+    "id": "79e0c1f4-10c7-4898-b81a-5c951ae23a1c",
+    "role": "student",
+    "username": "user020",
+    "password": "password",
+    "name": "Nisha Nair",
+    "email": "user020@college.edu",
+    "createdAt": "2025-10-30T16:46:53.400019"
+  },
+  {
+    "id": "5045a9fb-fb0a-4fd3-af14-972c0b9ed89a",
+    "role": "student",
+    "username": "user021",
+    "password": "password",
+    "name": "Tara Desai",
+    "email": "user021@college.edu",
+    "createdAt": "2025-10-21T16:46:53.400036"
+  },
+  {
+    "id": "d3feee60-1443-4cf7-86dd-a51ae52a1dbe",
+    "role": "student",
+    "username": "user022",
+    "password": "password",
+    "name": "Gauri Kumar",
+    "email": "user022@college.edu",
+    "createdAt": "2023-06-25T16:46:53.400052"
+  },
+  {
+    "id": "0297445b-8344-4351-8cec-08e76dd02fba",
+    "role": "student",
+    "username": "user023",
+    "password": "password",
+    "name": "Leela Nair",
+    "email": "user023@college.edu",
+    "createdAt": "2025-04-10T16:46:53.400064"
+  },
+  {
+    "id": "a886738d-cb7a-4c75-9757-0a26298a7562",
+    "role": "student",
+    "username": "user024",
+    "password": "password",
+    "name": "Vivek Rao",
+    "email": "user024@college.edu",
+    "createdAt": "2024-04-01T16:46:53.400074"
+  },
+  {
+    "id": "49e38956-1075-4a2a-97b3-cdda6a5e6c47",
+    "role": "student",
+    "username": "user025",
+    "password": "password",
+    "name": "Shaurya Desai",
+    "email": "user025@college.edu",
+    "createdAt": "2024-08-10T16:46:53.400113"
+  },
+  {
+    "id": "e5ceae91-4113-4ae2-87b1-f98e7ece87d5",
+    "role": "student",
+    "username": "user026",
+    "password": "password",
+    "name": "Pooja Shah",
+    "email": "user026@college.edu",
+    "createdAt": "2024-04-30T16:46:53.400127"
+  },
+  {
+    "id": "bd3c676c-bec5-465c-98f8-f4f6321dcbbd",
+    "role": "student",
+    "username": "user027",
+    "password": "password",
+    "name": "Kavita Desai",
+    "email": "user027@college.edu",
+    "createdAt": "2025-09-10T16:46:53.400143"
+  },
+  {
+    "id": "04841868-9af2-4cd9-9ed8-3c0bca15013a",
+    "role": "student",
+    "username": "user028",
+    "password": "password",
+    "name": "Ishaan Menon",
+    "email": "user028@college.edu",
+    "createdAt": "2024-07-23T16:46:53.400158"
+  },
+  {
+    "id": "bee2a5d4-37cd-4fd8-916d-0a0d86563066",
+    "role": "student",
+    "username": "user029",
+    "password": "password",
+    "name": "Sana Desai",
+    "email": "user029@college.edu",
+    "createdAt": "2024-08-13T16:46:53.400169"
+  },
+  {
+    "id": "e56c6660-7c3a-4c49-9842-9954438299a4",
+    "role": "student",
+    "username": "user030",
+    "password": "password",
+    "name": "Komal Singh",
+    "email": "user030@college.edu",
+    "createdAt": "2025-02-06T16:46:53.400179"
+  },
+  {
+    "id": "9d77d4a7-edc0-463b-beb7-e2ec295bc258",
+    "role": "student",
+    "username": "user031",
+    "password": "password",
+    "name": "Nisha Patel",
+    "email": "user031@college.edu",
+    "createdAt": "2024-06-01T16:46:53.400194"
+  },
+  {
+    "id": "33875c6e-2ba7-4eb9-9e96-bb5e68de5b18",
+    "role": "student",
+    "username": "user032",
+    "password": "password",
+    "name": "Vivek Rao",
+    "email": "user032@college.edu",
+    "createdAt": "2024-02-21T16:46:53.400209"
+  },
+  {
+    "id": "d48e9785-7d44-4c41-a4d3-c1d087639742",
+    "role": "student",
+    "username": "user033",
+    "password": "password",
+    "name": "Rohit Rao",
+    "email": "user033@college.edu",
+    "createdAt": "2024-01-02T16:46:53.400225"
+  },
+  {
+    "id": "96a097f8-972b-480c-8db1-dcc54b280d7d",
+    "role": "student",
+    "username": "user034",
+    "password": "password",
+    "name": "Vikram Nair",
+    "email": "user034@college.edu",
+    "createdAt": "2025-09-28T16:46:53.400237"
+  },
+  {
+    "id": "206a6f74-fbd5-4102-87d5-2123bbbe65f9",
+    "role": "student",
+    "username": "user035",
+    "password": "password",
+    "name": "Yash Kumar",
+    "email": "user035@college.edu",
+    "createdAt": "2023-07-21T16:46:53.400248"
+  },
+  {
+    "id": "42dc92f0-c404-4156-bbca-ca861b349c6d",
+    "role": "student",
+    "username": "user036",
+    "password": "password",
+    "name": "Meera Patel",
+    "email": "user036@college.edu",
+    "createdAt": "2024-03-26T16:46:53.400258"
+  },
+  {
+    "id": "62a62644-0499-44b7-8f96-9d632877d5a7",
+    "role": "student",
+    "username": "user037",
+    "password": "password",
+    "name": "Karan Singh",
+    "email": "user037@college.edu",
+    "createdAt": "2023-07-23T16:46:53.400269"
+  },
+  {
+    "id": "dfc2da7d-0040-424f-a439-e617f2fa4622",
+    "role": "student",
+    "username": "user038",
+    "password": "password",
+    "name": "Priya Shah",
+    "email": "user038@college.edu",
+    "createdAt": "2023-08-11T16:46:53.400279"
+  },
+  {
+    "id": "9c2383e3-a204-478c-b2ea-dca81bf7266e",
+    "role": "student",
+    "username": "user039",
+    "password": "password",
+    "name": "Kavita Kumar",
+    "email": "user039@college.edu",
+    "createdAt": "2024-10-14T16:46:53.400307"
+  },
+  {
+    "id": "a6c1e538-876b-45ca-aabb-c619022f34da",
+    "role": "student",
+    "username": "user040",
+    "password": "password",
+    "name": "Esha Kumar",
+    "email": "user040@college.edu",
+    "createdAt": "2025-04-24T16:46:53.400335"
+  },
+  {
+    "id": "b0728418-517e-4ea7-bcd2-29ea1178fdee",
+    "role": "student",
+    "username": "user041",
+    "password": "password",
+    "name": "Sameer Desai",
+    "email": "user041@college.edu",
+    "createdAt": "2025-07-15T16:46:53.400360"
+  },
+  {
+    "id": "1986a71b-e0a4-4838-8067-8beb0b198864",
+    "role": "student",
+    "username": "user042",
+    "password": "password",
+    "name": "Tanvi Nair",
+    "email": "user042@college.edu",
+    "createdAt": "2024-01-04T16:46:53.400372"
+  },
+  {
+    "id": "f61e0659-00c4-495e-8fe6-d3554362e00e",
+    "role": "student",
+    "username": "user043",
+    "password": "password",
+    "name": "Kunal Rao",
+    "email": "user043@college.edu",
+    "createdAt": "2025-10-27T16:46:53.400389"
+  },
+  {
+    "id": "07393b4f-7066-46a7-82fa-2945ae3edfcd",
+    "role": "student",
+    "username": "user044",
+    "password": "password",
+    "name": "Ankit Nair",
+    "email": "user044@college.edu",
+    "createdAt": "2024-06-27T16:46:53.400405"
+  },
+  {
+    "id": "643c2b55-bc8a-49c8-98ca-3d3418a8be53",
+    "role": "student",
+    "username": "user045",
+    "password": "password",
+    "name": "Sana Nair",
+    "email": "user045@college.edu",
+    "createdAt": "2023-06-06T16:46:53.400421"
+  },
+  {
+    "id": "a6e4eeed-2f6e-4c04-96da-b3309bbbe20b",
+    "role": "student",
+    "username": "user046",
+    "password": "password",
+    "name": "Sameer Rao",
+    "email": "user046@college.edu",
+    "createdAt": "2023-11-08T16:46:53.400437"
+  },
+  {
+    "id": "ff81b538-50ff-404f-891a-10f12ed9ca4d",
+    "role": "student",
+    "username": "user047",
+    "password": "password",
+    "name": "Amit Shah",
+    "email": "user047@college.edu",
+    "createdAt": "2023-12-13T16:46:53.400456"
+  },
+  {
+    "id": "0c0fc66d-1dd8-4d99-a587-93d57b553006",
+    "role": "student",
+    "username": "user048",
+    "password": "password",
+    "name": "Amit Singh",
+    "email": "user048@college.edu",
+    "createdAt": "2024-10-04T16:46:53.400469"
+  },
+  {
+    "id": "f17ec7fd-551a-4f20-b6bf-a78e6ac1e569",
+    "role": "student",
+    "username": "user049",
+    "password": "password",
+    "name": "Karan Desai",
+    "email": "user049@college.edu",
+    "createdAt": "2023-07-20T16:46:53.400479"
+  },
+  {
+    "id": "a688ba08-416e-4a2b-afb9-97e11f06204c",
+    "role": "student",
+    "username": "user050",
+    "password": "password",
+    "name": "Harsh Singh",
+    "email": "user050@college.edu",
+    "createdAt": "2024-01-11T16:46:53.400489"
+  },
+  {
+    "id": "1763602040630",
+    "name": "Kadu",
+    "username": "manasvi25",
+    "email": "123manasvi4056@sjcem.edu.in",
+    "password": "123456",
+    "role": "student",
+    "createdAt": "2025-11-20T01:27:20.631Z"
+  },
+  {
+    "id": "1763614521987",
+    "name": "Ayush Desai",
+    "username": "ayush019",
+    "email": "desaiayush487@gmail.com",
+    "password": "!23456",
+    "role": "student",
+    "createdAt": "2025-11-20T04:55:21.987Z"
+  }
+]

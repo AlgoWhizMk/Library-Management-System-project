@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login – Library Portal</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+/* -------- GLOBAL -------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #F8F5F0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* -------- CARD -------- */
+.login-card {
+  width: 420px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px #00000015;
+  animation: fadeUp 0.8s ease;
+}
+
+.login-card h2 {
+  text-align: center;
+  font-size: 28px;
+  color: #4C3A2E;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  text-align: center;
+  font-size: 15px;
+  color: #6b5a4a;
+  margin-bottom: 30px;
+}
+
+/* -------- INPUTS -------- */
+.input-group {
+  margin-bottom: 22px;
+}
+
+.input-group label {
+  font-size: 14px;
+  color: #4C3A2E;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d8cec3;
+  background: #F9F7F3;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #c2a88a;
+  outline: none;
+}
+
+/* -------- BUTTON -------- */
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: #D5B895;
+  border: none;
+  color: #fff;
+  font-size: 17px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  background: #c3a27f;
+}
+
+/* -------- LINK -------- */
+.signup-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.signup-link a {
+  color: #8a6d52;
+  font-weight: 600;
+}
+
+#errorMsg {
+  text-align: center;
+  color: #b95050;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* -------- ANIMATIONS -------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="login-card">
+
+  <h2>Student Login</h2>
+  <p>Welcome back! Access your library account.</p>
+
+  <div id="errorMsg"></div>
+
+  <form id="loginForm">
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="username" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" required>
+    </div>
+
+    <button class="btn-login" type="submit">Login</button>
+  </form>
+
+  <div class="signup-link">
+    New student? <a href="/student-signup.html">Create an account</a>
+  </div>
+
+</div>
+
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  const res = await fetch("/api/auth/student-login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",   // 🔥 REQUIRED FOR SESSION
+    body: JSON.stringify({ username, password })
+  });
+
+  const data = await res.json();
+
+  if (!data.ok) {
+    document.getElementById("errorMsg").innerText = data.error || "Invalid login";
+  } else {
+    // Save session then redirect
+    window.location.href = "/student-dashboard.html";
+  }
+});
+</script>
+
+</body>
+</html>

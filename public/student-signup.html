@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Signup – Library Portal</title>
+
+<style>
+/* -------- GLOBAL -------- */
+body {
+  margin: 0;
+  background: #F8F5F0;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* -------- CARD -------- */
+.signup-card {
+  width: 480px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px #00000015;
+  animation: fadeUp 0.8s ease;
+}
+
+.signup-card h2 {
+  text-align: center;
+  font-size: 28px;
+  color: #4C3A2E;
+  margin-bottom: 10px;
+}
+
+.signup-card p {
+  text-align: center;
+  color: #6b5a4a;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+/* -------- INPUT -------- */
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  font-size: 14px;
+  color: #4C3A2E;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  background: #F9F7F3;
+  border: 1px solid #d8cec3;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #c2a88a;
+  outline: none;
+}
+
+/* -------- BUTTON -------- */
+.btn-signup {
+  width: 100%;
+  padding: 14px;
+  background: #D5B895;
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-signup:hover {
+  background: #c3a27f;
+}
+
+/* -------- LINK -------- */
+.login-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #8a6d52;
+  font-weight: 600;
+}
+
+#errorMsg {
+  text-align: center;
+  color: #b95050;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* -------- ANIMATION -------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="signup-card">
+
+  <h2>Create Account</h2>
+  <p>Join the library to explore thousands of books.</p>
+
+  <div id="errorMsg"></div>
+
+  <form id="signupForm">
+
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="name" required>
+    </div>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="username" required>
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" required>
+    </div>
+
+    <div class="input-group">
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+    </div>
+
+    <button class="btn-signup" type="submit">Create Account</button>
+  </form>
+
+  <div class="login-link">
+    Already have an account? <a href="/student-login.html">Login</a>
+  </div>
+
+</div>
+
+
+<script>
+// -------- VALIDATION + SUBMIT --------
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+  if (password !== confirmPassword) {
+    document.getElementById("errorMsg").innerText = "Passwords do not match!";
+    return;
+  }
+
+  const res = await fetch("/api/auth/student-register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, username, email, password })
+  });
+
+  const data = await res.json();
+
+  if (!data.ok) {
+    document.getElementById("errorMsg").innerText = data.error || "Registration failed";
+  } else {
+    window.location.href = "/student-login.html";
+  }
+});
+</script>
+
+</body>
+</html>
